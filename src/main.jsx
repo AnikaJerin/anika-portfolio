@@ -79,7 +79,7 @@ const projects = [
     iconBg: "linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(14, 165, 233, 0.05))",
     iconBorder: "rgba(59, 130, 246, 0.38)",
     iconColor: "#60a5fa",
-    link: "https://roboworld2026.github.io/track1.html",
+    link: "https://github.com/AnikaJerin/Roboworld-2026",
     actionText: "View case study",
     caseStudy: {
       eyebrow: "ROBOT LEARNING · VISION-LANGUAGE NAVIGATION · Language to Robot Trajectories",
@@ -88,28 +88,29 @@ const projects = [
       role: "Independent Researcher & Competitor",
       client: "RoboWorld 2026 · Track 1: WorldNav",
       tags: ["Python", "PyTorch", "Multimodal AI", "Robot Navigation", "Depth Estimation", "Trajectory Modeling", "Ablation Studies"],
-      challenge: "Predict a complete sequence of continuous forward, lateral, and turning actions from an initial camera image and a natural-language navigation instruction. With no new observations during the predicted route, the system must reason about spatial context, route geometry, and the intended destination before acting.",
-      approach: "Developed a multimodal route-prediction pipeline with a six-mode trajectory model and separate walking and vehicle refinements. Used image-derived metric depth to inform vehicle-route geometry and a learned counterfactual selector to assess candidate route changes. Compared successive candidates against retained predictions with route and heading fidelity metrics, grouped validation, and paired evaluation; preserved the established walking predictions when a separately trained alternative did not pass the validation gate.",
+      challenge: "Enable an AI system to predict complete navigation trajectories from a single camera image and a natural-language instruction, without additional visual observations during navigation. The task requires multimodal understanding, spatial reasoning, geometric inference, and continuous motion prediction under limited environmental information.",
+      approach: "Independently engineered an end-to-end multimodal navigation pipeline integrating visual understanding, language conditioning, metric depth estimation, and trajectory prediction. Designed a six-mode trajectory model with specialized refinement strategies for walking and vehicle navigation, and implemented a learned counterfactual route selector to evaluate candidate refinements. Conducted ablation studies, grouped validation, and paired evaluations to identify effective components and reject refinements that did not demonstrate reliable validation gains.",
+      builtHeading: "03 — CORE TECHNICAL CONTRIBUTIONS",
       features: [
         {
           icon: "layers",
-          title: "Multimodal, Full-Route Prediction",
-          desc: "Combined visual, language, and route features to generate six candidate trajectories and their action counts, then decoded the selected path into robot-relative actions."
+          title: "Multimodal Trajectory Prediction",
+          desc: "Integrated visual, linguistic, and route features to generate six candidate trajectories and decode selected paths into continuous robot-relative actions."
         },
         {
           icon: "eye",
-          title: "Depth-Aware Route Refinement",
-          desc: "Used metric-depth features and a learned route selector to refine vehicle trajectories, with separate handling for walking and vehicle motion."
+          title: "Depth-Aware Spatial Reasoning",
+          desc: "Used image-derived metric depth to inform route geometry and refine vehicle trajectories."
         },
         {
           icon: "chart",
-          title: "Ablation and Model Selection",
-          desc: "Retained the vehicle selector and depth-based turning refinement after public-validation comparisons. Rejected a depth-based distance adjustment and a separately trained walking model when their checks did not establish a gain."
+          title: "Learned Counterfactual Route Selection",
+          desc: "Implemented a learned selection mechanism to evaluate alternative trajectory refinements and retain validated predictions."
         },
         {
           icon: "shield",
-          title: "Measured Results and Baseline Context",
-          desc: "Improved successive versions of the solution and finished in the top 19.7% of participants. The organizers published reference success and trajectory-error metrics, but a directly comparable composite baseline was not available; public-validation comparisons were reused during development."
+          title: "Research-Driven Model Optimization",
+          desc: "Applied ablation studies, controlled experiments, and validation-driven model selection to improve successive solution versions. Public-validation comparisons were reused during development."
         }
       ]
     }
@@ -1146,7 +1147,7 @@ function CaseStudyModal({ project, onClose }) {
 
         {/* 03 — WHAT WAS BUILT */}
         <div className="case-study-built-section">
-          <div className="cs-built-eyebrow">03 — WHAT WAS BUILT</div>
+          <div className="cs-built-eyebrow">{cs.builtHeading || "03 — WHAT WAS BUILT"}</div>
           <div className="cs-features-grid">
             {cs.features.map((feat, idx) => (
               <div key={idx} className="cs-feature-card">
