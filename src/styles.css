@@ -1942,8 +1942,8 @@ button.project-card-link:hover svg,
 
 
 
-/* Scannable research highlights on the RoboWorld project card. */
-.project-highlights{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
-.project-highlights li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;font-size:12.5px;line-height:1.45;color:#b4b8c8}
-.project-highlights strong{color:#a5b4fc;font-size:11px;font-weight:700}
-@media (max-width:420px){.project-highlights li{grid-template-columns:76px minmax(0,1fr);gap:8px}}
+/* Research highlights are part of the case study, leaving project cards concise. */
+.case-study-highlights{list-style:none;margin:24px 0 0;padding:20px;display:grid;gap:12px;border:1px solid rgba(139,128,249,.2);border-radius:16px;background:rgba(139,128,249,.05)}
+.case-study-highlights li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;font-size:14px;line-height:1.5;color:#c4c7d4}
+.case-study-highlights strong{color:#a5b4fc;font-size:12px;font-weight:700}
+@media (max-width:480px){.case-study-highlights li{grid-template-columns:1fr;gap:3px}}

@@ -1103,6 +1103,13 @@ function CaseStudyModal({ project, onClose }) {
           </div>
           <h1 className="case-study-title">{cs.title}</h1>
           <p className="case-study-lead">{cs.lead}</p>
+          {project.highlights && (
+            <ul className="case-study-highlights" aria-label="Project highlights">
+              {project.highlights.map(({ label, text }) => (
+                <li key={label}><strong>{label}</strong><span>{text}</span></li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Key Metadata Row */}
@@ -3028,13 +3035,7 @@ function App(){
                 <div className="project-card-middle">
                   <div className="project-sub-type">{p.subCategory}</div>
                   <h3 className="project-card-title">{p.title}</h3>
-                  {p.highlights ? (
-                    <ul className="project-highlights">
-                      {p.highlights.map(({ label, text }) => (
-                        <li key={label}><strong>{label}</strong><span>{text}</span></li>
-                      ))}
-                    </ul>
-                  ) : <p className="project-card-desc">{p.desc}</p>}
+                  <p className="project-card-desc">{p.desc}</p>
                 </div>
 
                 <div className="project-card-bottom">
