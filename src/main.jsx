@@ -75,8 +75,8 @@ const projects = [
     link: "https://roboworld2026.github.io/track1.html",
     actionText: "View case study",
     caseStudy: {
-      eyebrow: "ROBOT LEARNING · VISION-LANGUAGE NAVIGATION · RoboWorld-WorldNav@NeurIPS 2026",
-      title: "From Language to Robot Trajectories",
+      eyebrow: "ROBOT LEARNING · VISION-LANGUAGE NAVIGATION · Language to Robot Trajectories",
+      title: "RoboWorld-WorldNav@NeurIPS 2026 — Vision-Language Navigation",
       lead: "Placed in the top 19.7% of participants in RoboWorld 2026 Track 1 by developing and iteratively evaluating a multimodal approach to open-loop robot navigation.",
       role: "Independent Researcher & Competitor",
       client: "RoboWorld 2026 · Track 1: WorldNav",
