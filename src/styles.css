@@ -1942,3 +1942,8 @@ button.project-card-link:hover svg,
 
 
 
+/* Scannable research highlights on the RoboWorld project card. */
+.project-highlights{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.project-highlights li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;font-size:12.5px;line-height:1.45;color:#b4b8c8}
+.project-highlights strong{color:#a5b4fc;font-size:11px;font-weight:700}
+@media (max-width:420px){.project-highlights li{grid-template-columns:76px minmax(0,1fr);gap:8px}}

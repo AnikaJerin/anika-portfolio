@@ -67,6 +67,13 @@ const projects = [
     badgeText: "RESEARCH",
     subCategory: "ROBOT LEARNING · MULTIMODAL AI · WORLDNAV",
     desc: "Top 19.7% in RoboWorld 2026. Built an end-to-end multimodal AI pipeline to predict a robot's full route from one image and a natural-language instruction. Combined trajectory modeling, metric depth estimation, and spatial reasoning; tested hypotheses through ablations and systematic model selection.",
+    highlights: [
+      { label: "Achievement", text: "Ranked top 19.7%" },
+      { label: "Challenge", text: "Predict a full route from one image and an instruction" },
+      { label: "AI expertise", text: "Multimodal learning, metric depth, trajectory modeling and spatial reasoning" },
+      { label: "Research", text: "Hypothesis testing, ablations, model selection and systematic evaluation" },
+      { label: "Engineering", text: "Designed an end-to-end AI pipeline" },
+    ],
     tags: ["Multimodal AI", "Trajectory Modeling", "Metric Depth", "Spatial Reasoning", "Ablation Studies"],
     icon: "brain",
     iconBg: "linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(14, 165, 233, 0.05))",
@@ -3021,7 +3028,13 @@ function App(){
                 <div className="project-card-middle">
                   <div className="project-sub-type">{p.subCategory}</div>
                   <h3 className="project-card-title">{p.title}</h3>
-                  <p className="project-card-desc">{p.desc}</p>
+                  {p.highlights ? (
+                    <ul className="project-highlights">
+                      {p.highlights.map(({ label, text }) => (
+                        <li key={label}><strong>{label}</strong><span>{text}</span></li>
+                      ))}
+                    </ul>
+                  ) : <p className="project-card-desc">{p.desc}</p>}
                 </div>
 
                 <div className="project-card-bottom">
