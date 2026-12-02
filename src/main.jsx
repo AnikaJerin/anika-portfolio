@@ -61,6 +61,53 @@ const PROFILE = {
 
 const projects = [
   {
+    title: "RoboWorld 2026 — Vision-Language Navigation",
+    category: "RESEARCH",
+    badgeType: "research",
+    badgeText: "RESEARCH",
+    subCategory: "ROBOT LEARNING · MULTIMODAL AI · WORLDNAV",
+    desc: "Ranked in the top 19.7% of participants in RoboWorld 2026 Track 1. Developed a vision-language navigation pipeline that predicts complete robot trajectories from a single camera view and natural-language instruction, combining multimodal route prediction, depth-aware refinement, and rigorous evaluation.",
+    tags: ["Robot Navigation", "Multimodal AI", "PyTorch", "Computer Vision", "Trajectory Prediction"],
+    icon: "brain",
+    iconBg: "linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(14, 165, 233, 0.05))",
+    iconBorder: "rgba(59, 130, 246, 0.38)",
+    iconColor: "#60a5fa",
+    link: "https://roboworld2026.github.io/track1.html",
+    actionText: "View case study",
+    caseStudy: {
+      eyebrow: "ROBOT LEARNING · VISION-LANGUAGE NAVIGATION · ROBOWORLD 2026",
+      title: "From Language to Robot Trajectories",
+      lead: "Placed in the top 19.7% of participants in RoboWorld 2026 Track 1 by developing and iteratively evaluating a multimodal approach to open-loop robot navigation.",
+      role: "Independent Researcher & Competitor",
+      client: "RoboWorld 2026 · Track 1: WorldNav",
+      tags: ["Python", "PyTorch", "Multimodal AI", "Robot Navigation", "Depth Estimation", "Trajectory Modeling", "Ablation Studies"],
+      challenge: "Predict a complete sequence of continuous forward, lateral, and turning actions from an initial camera image and a natural-language navigation instruction. With no new observations during the predicted route, the system must reason about spatial context, route geometry, and the intended destination before acting.",
+      approach: "Developed a multimodal route-prediction pipeline with a six-mode trajectory model and separate walking and vehicle refinements. Used image-derived metric depth to inform vehicle-route geometry and a learned counterfactual selector to assess candidate route changes. Compared successive candidates against retained predictions with route and heading fidelity metrics, grouped validation, and paired evaluation; preserved the established walking predictions when a separately trained alternative did not pass the validation gate.",
+      features: [
+        {
+          icon: "layers",
+          title: "Multimodal, Full-Route Prediction",
+          desc: "Combined visual, language, and route features to generate six candidate trajectories and their action counts, then decoded the selected path into robot-relative actions."
+        },
+        {
+          icon: "eye",
+          title: "Depth-Aware Route Refinement",
+          desc: "Used metric-depth features and a learned route selector to refine vehicle trajectories, with separate handling for walking and vehicle motion."
+        },
+        {
+          icon: "chart",
+          title: "Ablation and Model Selection",
+          desc: "Retained the vehicle selector and depth-based turning refinement after public-validation comparisons. Rejected a depth-based distance adjustment and a separately trained walking model when their checks did not establish a gain."
+        },
+        {
+          icon: "shield",
+          title: "Measured Results and Baseline Context",
+          desc: "Improved successive versions of the solution and finished in the top 19.7% of participants. The organizers published reference success and trajectory-error metrics, but a directly comparable composite baseline was not available; public-validation comparisons were reused during development."
+        }
+      ]
+    }
+  },
+  {
     title: "ARC White-Box Estimation Challenge 2026",
     category: "RESEARCH",
     badgeType: "research",
