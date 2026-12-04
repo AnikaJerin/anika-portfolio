@@ -3170,7 +3170,7 @@ function App(){
               <div className="mini-splits"><span>RANK <b>#{tensortonic?.rank?.toLocaleString() || "—"}</b></span><span>BADGES <b>{tensortonic?.badgesEarned ?? 0}/{tensortonic?.badgesTotal ?? 64}</b></span></div>
             </div>
             <div className="tt-breakdown"><span><b>{tensortonic?.easy ?? 0}</b>/{tensortonic?.totalEasy ?? 481}<small>Easy</small></span><span><b>{tensortonic?.medium ?? 0}</b>/{tensortonic?.totalMedium ?? 510}<small>Medium</small></span><span><b>{tensortonic?.hard ?? 0}</b>/{tensortonic?.totalHard ?? 207}<small>Hard</small></span></div>
-            <div className="account-foot"><span>@{tensortonic?.username || "anikajerin2"}</span><span>Hourly refresh</span></div>
+            <div className="account-foot"><span>@{tensortonic?.username || "anikajerin2"}</span></div>
           </article>
 
           <article className="account-card hackerrank-card">
