@@ -11,6 +11,8 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    outputs:
+      deploy_ref: ${{ steps.publish.outputs.deploy_ref }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,9 +22,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit refreshed data
+        id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/live-data.json
           git diff --cached --quiet || git commit -m "chore: refresh portfolio profile data"
           git push
+          git rev-parse HEAD | sed 's/^/deploy_ref=/' >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: refresh
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      deploy_ref: ${{ needs.refresh.outputs.deploy_ref }}

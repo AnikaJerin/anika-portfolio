@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 const ghUser = "AnikaJerin";
 const lcUser = "AnikaJerin";
 const hrUser = "anikajerin2";
+const deepMlProfile = "https://www.deep-ml.com/profile/gGq3xAXd2OeX3OUPUPNxSBUdvDh1";
 const tensorTonicUser = "anikajerin2";
 const output = new URL("../public/live-data.json", import.meta.url);
 
@@ -10,6 +11,11 @@ async function getJson(url, options) {
   const response = await fetch(url, options);
   if (!response.ok) throw new Error(`${response.status} from ${url}`);
   return response.json();
+}
+async function getText(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error(`${response.status} from ${url}`);
+  return response.text();
 }
 async function safely(label, request, fallback) {
   try { return await request(); }
@@ -103,6 +109,14 @@ const leetcode = await safely("LeetCode", async () => {
   };
 }, previous.leetcode);
 
+const deepml = await safely("Deep-ML", async () => {
+  const html = await getText(deepMlProfile, { headers: { "User-Agent": "anika-portfolio-refresh" } });
+  const description = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)?.[1] || "";
+  const match = description.match(/(\d+)\s+problems solved\s*\(Easy\s+(\d+)%\s*·\s*Medium\s+(\d+)%\s*·\s*Hard\s+(\d+)%\)\s*·\s*🔥\s*(\d+)\s+Flame Score\s*·\s*(\d+)\s+day streak/i);
+  if (!match) throw new Error("public profile statistics were not found");
+  const [, solved, easyPercent, mediumPercent, hardPercent, flameScore, streak] = match;
+  return { solved: Number(solved), easyPercent: Number(easyPercent), mediumPercent: Number(mediumPercent), hardPercent: Number(hardPercent), flameScore: Number(flameScore), streak: Number(streak) };
+}, previous.deepml);
 
 const tensortonic = await safely("TensorTonic", async () => {
   const data = await getJson(`https://api.tensortonic.com/api/public/profile/${tensorTonicUser}`);
@@ -121,19 +135,7 @@ const tensortonic = await safely("TensorTonic", async () => {
     totalEasy: all.totalEasy + (stats.totalEasy || 0), totalMedium: all.totalMedium + (stats.totalMedium || 0), totalHard: all.totalHard + (stats.totalHard || 0)
   }), { solved: 0, easy: 0, medium: 0, hard: 0, totalEasy: 0, totalMedium: 0, totalHard: 0 });
   const badges = badgeResponses.flatMap(response => Array.isArray(response?.data) ? response.data : []);
-  const earnedBadges = badges.filter(badge => badge.earned);
-  const submissions = await safely("TensorTonic activity", async () => {
-    const { data: days } = await getJson(`https://api.tensortonic.com/api/user/${userId}/heatmap`, { signal: AbortSignal.timeout(15000) });
-    if (!Array.isArray(days) || days.some(day => !Number.isFinite(day.value))) {
-      throw new Error("unexpected activity response");
-    }
-    return days.reduce((total, day) => total + day.value, 0);
-  }, previous.tensortonic?.submissions);
-  return {
-    username: profile.username, name: profile.name || profile.username, rank: profile.rank ?? null,
-    ...totals, badgesEarned: earnedBadges.length, badgesTotal: badges.length,
-    earnedBadges: earnedBadges.map(badge => badge.name), submissions
-  };
+  return { username: profile.username, name: profile.name || profile.username, rank: profile.rank ?? null, plan: profile.plan || null, ...totals, badgesEarned: badges.filter(badge => badge.earned).length, badgesTotal: badges.length };
 }, previous.tensortonic);
 
 const hackerrank = await safely("HackerRank", async () => {
@@ -190,5 +192,5 @@ const hackerrank = await safely("HackerRank", async () => {
 });
 
 await mkdir(new URL("../public/", import.meta.url), { recursive: true });
-await writeFile(output, `${JSON.stringify({ updatedAt: new Date().toISOString(), github, leetcode, tensortonic, hackerrank }, null, 2)}\n`);
+await writeFile(output, `${JSON.stringify({ updatedAt: new Date().toISOString(), github, leetcode, deepml, tensortonic, hackerrank }, null, 2)}\n`);
 console.log("Updated public/live-data.json");

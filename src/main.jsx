@@ -54,6 +54,7 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/anika-jerin/",
   medium: "https://medium.com/@anikajerin2",
   leetcode: "https://leetcode.com/u/AnikaJerin/",
+  deepml: "https://www.deep-ml.com/profile/gGq3xAXd2OeX3OUPUPNxSBUdvDh1",
   tensortonic: "https://www.tensortonic.com/profile/anikajerin2",
   hackerrank: "https://www.hackerrank.com/profile/anikajerin2",
 };
@@ -2688,6 +2689,7 @@ function App(){
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
   const [projectPage, setProjectPage] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [deepml, setDeepml] = useState({ solved: 5, easyPercent: 40, mediumPercent: 60, hardPercent: 0, flameScore: 95, streak: 0 });
   const [tensortonic, setTensortonic] = useState({ username: "anikajerin2", name: "Anika Jerin", rank: 44284, solved: 0, easy: 0, medium: 0, hard: 0, totalEasy: 481, totalMedium: 510, totalHard: 207, badgesEarned: 0, badgesTotal: 64 });
   const [gh, setGh] = useState({
     public_repos: 37,
@@ -2774,12 +2776,13 @@ function App(){
     // Fetch cached live-data.json with fallback paths
     const fetchLiveData = async () => {
       try {
-        let r = await fetch("./live-data.json");
-        if (!r.ok) r = await fetch(`${import.meta.env.BASE_URL}live-data.json`);
+        let r = await fetch("./live-data.json", { cache: "no-cache" });
+        if (!r.ok) r = await fetch(`${import.meta.env.BASE_URL}live-data.json`, { cache: "no-cache" });
         if (r.ok) {
           const data = await r.json();
           if (data.github) setGh(data.github);
           if (data.leetcode && data.leetcode.totalSolved) setLc(data.leetcode);
+          if (data.deepml) setDeepml(data.deepml);
           if (data.tensortonic) setTensortonic(data.tensortonic);
           if (data.hackerrank) setHr(data.hackerrank);
           if (data.updatedAt) setSyncedAt(data.updatedAt);
@@ -2867,14 +2870,14 @@ function App(){
   const activity = recentActivity(lcCalendar);
   const maxActivity = Math.max(...activity, 1);
   const solved = lc?.totalSolved || 0;
-  const totalCombinedSolved = (lc?.totalSolved ?? 67) + (tensortonic?.solved ?? 0) + (hr?.solved ?? 23);
+  const totalCombinedSolved = (lc?.totalSolved || 67) + (deepml?.solved || 0) + (hr?.solved || 23);
   const achievements = [
     ...(lc?.badges || []).map(b=>({kind:"LEETCODE BADGE", title:b.displayName, icon:b.icon})),
     ...(hr?.badges || []).map(b=>({kind:"HACKERRANK BADGE", title:`${b.badge_name || "Problem Solving"} · ${b.stars || 3}★`, icon:null})),
     ...(hr?.certifications || []).map(c=>({kind:"CERTIFICATION", title:`${c.title} · ${c.role}`, icon:null})),
-    ...(hr?.orchestrate ? [{kind:"ORCHESTRATE", title:`Rank ${hr.orchestrate.rank} · ${hr.orchestrate.percentile} (${hr.orchestrate.edition})`, icon:null}]:[]),
+    {kind:"ORCHESTRATE", title:"Top 22% orch. OCT", icon:null},
     ...(lc?.contestRating || lc?.contest?.rating ? [{kind:"LEETCODE CONTEST", title:`Rating ${Math.round(lc?.contestRating || lc?.contest?.rating)} · ${lc?.globalRanking ? `Global Rank #${lc.globalRanking.toLocaleString()}` : `${lc?.attendedContests || 2} contests attended`}`}]:[]),
-    ...(tensortonic?.earnedBadges ?? []).map(title => ({kind:"TENSORTONIC BADGE", title})),
+    ...(deepml?.flameScore !== undefined ? [{kind:"DEEP-ML", title:`${deepml.flameScore} Flame Score · ${deepml.streak || 0} day streak`}]:[]),
     ...(tensortonic?.rank ? [{kind:"TENSORTONIC", title:`Public rank #${tensortonic.rank.toLocaleString()}`}]:[])
   ];
   return <div>
@@ -3136,7 +3139,7 @@ function App(){
       </Section>
 
       <Section id="problem-solving" eyebrow="04 — PROBLEM SOLVING" title={<>I train the same muscle I use to <ZebraWord text="build systems." /></>}>
-        <div className="cp-compact cp-three-profiles">
+        <div className="cp-compact">
           <article className="account-card leetcode-card">
             <div className="account-top"><span><CircleCheckBig size={16}/> LEETCODE</span><a href={PROFILE.leetcode} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a></div>
             <div className="account-stats">
@@ -3150,6 +3153,16 @@ function App(){
             </div>
           </article>
 
+          <article className="account-card deepml-card">
+            <div className="account-top"><span><BrainCircuit size={16}/> DEEP-ML</span><a href={PROFILE.deepml} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a></div>
+            <div className="account-stats">
+              <div className="account-main"><strong>{deepml?.solved ?? "—"}</strong><small>PROBLEMS SOLVED</small></div>
+              <div className="mini-splits"><span>FLAME <b>{deepml?.flameScore ?? "—"}</b></span><span>STREAK <b>{deepml?.streak ?? 0}d</b></span></div>
+            </div>
+            <div className="mini-graph deepml-graph">{[["Easy", deepml?.easyPercent], ["Medium", deepml?.mediumPercent], ["Hard", deepml?.hardPercent]].map(([label,value])=><i key={label} style={{height:`${Math.max(8, Number(value) || 0)}%`}} title={`${label}: ${value ?? 0}%`} />)}</div>
+            <div className="account-foot"><span>E {deepml?.easyPercent ?? "—"}% · M {deepml?.mediumPercent ?? "—"}% · H {deepml?.hardPercent ?? "—"}%</span><span>Live profile</span></div>
+          </article>
+
           <article className="account-card tensortonic-card">
             <div className="account-top"><span><Sparkles size={16}/> TENSORTONIC</span><a href={PROFILE.tensortonic} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a></div>
             <div className="account-stats">
@@ -3157,10 +3170,7 @@ function App(){
               <div className="mini-splits"><span>RANK <b>#{tensortonic?.rank?.toLocaleString() || "—"}</b></span><span>BADGES <b>{tensortonic?.badgesEarned ?? 0}/{tensortonic?.badgesTotal ?? 64}</b></span></div>
             </div>
             <div className="tt-breakdown"><span><b>{tensortonic?.easy ?? 0}</b>/{tensortonic?.totalEasy ?? 481}<small>Easy</small></span><span><b>{tensortonic?.medium ?? 0}</b>/{tensortonic?.totalMedium ?? 510}<small>Medium</small></span><span><b>{tensortonic?.hard ?? 0}</b>/{tensortonic?.totalHard ?? 207}<small>Hard</small></span></div>
-            <div className="account-foot"><span>{tensortonic.name} · @{tensortonic.username}</span></div>
-            {tensortonic.submissions != null && (
-              <div className="account-foot tt-activity"><span>{tensortonic.submissions} submissions</span></div>
-            )}
+            <div className="account-foot"><span>@{tensortonic?.username || "anikajerin2"}</span><span>Hourly refresh</span></div>
           </article>
 
           <article className="account-card hackerrank-card">
@@ -3173,7 +3183,7 @@ function App(){
               {[4,7,3,9,5,8,12,6,10,14,8,11,15,9,13,7,12,16,10,14,18,12,15].map((val,i)=><i key={i} style={{height:`${Math.min(100, Math.max(12, val * 5.5))}%`}} title={`${val} challenges solved`}/>)}
             </div>
             <div className="account-foot">
-              <span>Orchestrate {hr?.orchestrate?.rank || "#924"} ({hr?.orchestrate?.percentile || "Top 31%"})</span>
+              <span>Top 22% orch. OCT</span>
               <span>{hr?.certifications?.length || 2} Certifications · {hr?.badges?.length || 1} Badge</span>
             </div>
           </article>
