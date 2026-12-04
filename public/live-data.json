@@ -40,9 +40,9 @@
     }
   },
   "deepml": {
-    "solved": 9,
-    "easyPercent": 44,
-    "mediumPercent": 56,
+    "solved": 14,
+    "easyPercent": 50,
+    "mediumPercent": 50,
     "hardPercent": 0,
     "flameScore": 165,
     "streak": 0

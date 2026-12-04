@@ -115,6 +115,12 @@ const deepml = await safely("Deep-ML", async () => {
   const match = description.match(/(\d+)\s+problems solved\s*\(Easy\s+(\d+)%\s*·\s*Medium\s+(\d+)%\s*·\s*Hard\s+(\d+)%\)\s*·\s*🔥\s*(\d+)\s+Flame Score\s*·\s*(\d+)\s+day streak/i);
   if (!match) throw new Error("public profile statistics were not found");
   const [, solved, easyPercent, mediumPercent, hardPercent, flameScore, streak] = match;
+  // Public metadata can lag behind the dashboard. Keep the last known solved
+  // count and its difficulty split until the public count catches up.
+  if (Number(solved) < previous.deepml?.solved) {
+    console.warn("Deep-ML public solved count is below the saved count");
+    return previous.deepml;
+  }
   return { solved: Number(solved), easyPercent: Number(easyPercent), mediumPercent: Number(mediumPercent), hardPercent: Number(hardPercent), flameScore: Number(flameScore), streak: Number(streak) };
 }, previous.deepml);
 
