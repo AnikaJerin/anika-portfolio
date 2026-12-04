@@ -638,6 +638,10 @@ footer a:hover{color:var(--accent)}
 .tt-breakdown span { padding-right:7px; border-right:1px solid rgba(255,255,255,.22); color:rgba(255,255,255,.72); font:11px "DM Mono"; }
 .tt-breakdown span:last-child { border-right:0; }
 .tt-breakdown b { color:#fff; font-size:20px; }
+.tt-activity { margin-top: 8px; }
+@media (min-width: 1000px) {
+  .cp-compact.cp-three-profiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .tt-breakdown small { display:block; margin-top:6px; color:rgba(255,255,255,.76); font:10px "DM Mono"; }
 @media (max-width: 700px) { .cp-compact { grid-template-columns: 1fr; } }
 
