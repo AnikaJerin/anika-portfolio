@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-04T18:00:23.448Z",
+  "updatedAt": "2026-12-06T17:20:50.815Z",
   "github": {
-    "public_repos": 37,
-    "followers": 1,
-    "following": 2,
-    "updated_at": "2026-09-17T10:29:23Z"
+    "public_repos": 46,
+    "followers": 2,
+    "following": 0,
+    "updated_at": "2026-11-30T17:57:37Z"
   },
   "leetcode": {
     "totalSolved": 68,
     "easySolved": 44,
     "mediumSolved": 21,
     "hardSolved": 3,
-    "ranking": 2299319,
+    "ranking": 2300995,
     "contestRating": 1490,
     "globalRanking": null,
     "attendedContests": 2,
@@ -50,11 +50,11 @@
   "tensortonic": {
     "username": "anikajerin2",
     "name": "Anika Jerin",
-    "rank": 4262,
+    "rank": 3569,
     "plan": "free",
-    "solved": 9,
+    "solved": 10,
     "easy": 9,
-    "medium": 0,
+    "medium": 1,
     "hard": 0,
     "totalEasy": 558,
     "totalMedium": 707,
@@ -79,7 +79,7 @@
         "solved": 23,
         "total_challenges": 563,
         "track_total_score": 0,
-        "hacker_rank": 1011421,
+        "hacker_rank": 1011608,
         "stars": 3,
         "level": 2,
         "current_points": 236,

@@ -2773,15 +2773,18 @@ function App(){
   },[]);
 
   useEffect(()=>{
-    // Fetch cached live-data.json with fallback paths
+    let lastSnapshot = null;
+    let active = true;
     const fetchLiveData = async () => {
       try {
         let r = await fetch("./live-data.json", { cache: "no-cache" });
         if (!r.ok) r = await fetch(`${import.meta.env.BASE_URL}live-data.json`, { cache: "no-cache" });
         if (r.ok) {
           const data = await r.json();
+          if (!active || !data.updatedAt || data.updatedAt === lastSnapshot) return;
+          lastSnapshot = data.updatedAt;
           if (data.github) setGh(data.github);
-          if (data.leetcode && data.leetcode.totalSolved) setLc(data.leetcode);
+          if (data.leetcode?.totalSolved != null) setLc(data.leetcode);
           if (data.deepml) setDeepml(data.deepml);
           if (data.tensortonic) setTensortonic(data.tensortonic);
           if (data.hackerrank) setHr(data.hackerrank);
@@ -2790,6 +2793,7 @@ function App(){
       } catch (_) {}
     };
     fetchLiveData();
+    const profileRefresh = window.setInterval(fetchLiveData, 60_000);
 
     // Real-time LeetCode fetch via fast CORS proxy
     const lcUser = "AnikaJerin";
@@ -2864,6 +2868,10 @@ function App(){
 
     fetch("https://api.github.com/users/AnikaJerin")
       .then(r=>r.ok?r.json():null).then(x=>x&&setGh(x)).catch(()=>{});
+    return () => {
+      active = false;
+      window.clearInterval(profileRefresh);
+    };
   },[]);
 
   const nav = ["home","work","projects","research","problem-solving","roadmap","skills","about"];
