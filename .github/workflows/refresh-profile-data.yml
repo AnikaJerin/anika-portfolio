@@ -2,14 +2,19 @@ name: Refresh portfolio profile data
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "2-57/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       deploy_ref: ${{ steps.publish.outputs.deploy_ref }}
