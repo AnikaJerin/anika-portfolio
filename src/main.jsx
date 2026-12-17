@@ -121,7 +121,7 @@ const projects = [
     badgeType: "research",
     badgeText: "RESEARCH",
     subCategory: "AI SAFETY · PROBABILISTIC ML · ALIGNMENT RESEARCH CENTER",
-    desc: "Ranked #57 out of 1,241 participants in a $150K+ AI safety competition by the Alignment Research Center. Analytically estimated neural network neuron activations directly from weights — no forward passes — under a strict compute budget, achieving a 34% improvement in adjusted score across submissions.",
+    desc: "Ranked #52 out of 1,241 participants in a AI safety competition by the Alignment Research Center. Analytically estimated neural network neuron activations directly from weights — no forward passes — under a strict compute budget, achieving a 34% improvement in adjusted score across submissions.",
     tags: ["Probabilistic ML", "Cumulant Propagation", "AI Safety", "Numerical Optimization"],
     icon: "atom",
     iconBg: "linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.05))",
@@ -132,7 +132,7 @@ const projects = [
     caseStudy: {
       eyebrow: "AI SAFETY · ALIGNMENT RESEARCH CENTER · AICROWD",
       title: "ARC White-Box Estimation Challenge 2026",
-      lead: "Ranked #57 out of 1,241 global competitors in a $150,000+ AI safety competition by the Alignment Research Center — a mathematically rigorous challenge in probabilistic machine learning that sits at the frontier of neural network interpretability research.",
+      lead: "Ranked #52 out of 1,241 global competitors in a AI safety competition by the Alignment Research Center — a mathematically rigorous challenge in probabilistic machine learning that sits at the frontier of neural network interpretability research.",
       role: "Independent Researcher & Competitor",
       client: "ARC White-Box Estimation Challenge 2026 (AIcrowd · Alignment Research Center)",
       tags: ["Probabilistic ML", "Gaussian Moment Propagation", "Higher-Order Cumulants", "Python", "NumPy", "AI Safety", "FLOP-Aware Optimization", "Numerical Linear Algebra"],
