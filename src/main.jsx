@@ -2683,6 +2683,36 @@ function HorizontalRoadmap() {
   );
 }
 
+const researchTopics = ["Multimodal Intelligence", "Acoustic & Spatial Reasoning", "Adaptive Learning Systems"];
+
+function ResearchFocus() {
+  const [selected, select] = useState(null);
+  const subject = selected ? "Research collaboration — " + selected : "Research collaboration";
+  return <aside className="research-focus" aria-label="Current Research">
+    <h2>Current Research</h2>
+    <div className="research-themes" role="group" aria-label="Choose a topic for your email">
+      {researchTopics.map((topic, index) => (
+        <button key={topic} type="button" aria-pressed={selected === topic}
+          title="Select as email subject" onClick={() => select(selected === topic ? null : topic)}>
+          <svg viewBox="0 0 60 32" aria-hidden="true">
+            {Array.from({length: 15}, (_, i) => (
+              <rect key={i} x={i*4} y="2" width="2" height="28" rx="1"
+                style={{"--wave": .18 + .82 * Math.abs(Math.sin((i+1)*[.42,.77,.23][index])), animationDelay: `${-i*.11}s`}}/>
+            ))}
+          </svg>
+          {topic}
+        </button>
+      ))}
+    </div>
+    <p>I am conducting independent research in acoustic and spatial intelligence, multimodal reasoning, and adaptive learning systems, with a focus on developing computationally efficient and context-aware AI.</p>
+    <strong>Open to research collaborations and intellectual exchange.</strong>
+    <div className="research-links">
+      <a href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}`}>Email me <ArrowUpRight size={16}/></a>
+      <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a>
+    </div>
+  </aside>
+}
+
 function App(){
   const [active, setActive] = useState("home");
   const [expanded, setExpanded] = useState(null);
@@ -2937,22 +2967,7 @@ function App(){
           </div>
         </div>
 
-        <div className="orb-wrap colorful-orbit">
-          <div className="orb">
-            <div className="orb-core"><BrainCircuit size={42}/><b>AI</b><small>ENGINEERING</small></div>
-            <div className="ring r1"/><div className="ring r2"/><div className="ring r3"/>
-            <div className="orbit-skills" aria-label="Technical focus areas">
-              <div className="skill-orbit so-cv"><span className="orbit-satellite"><Eye/><b>CV</b></span></div>
-              <div className="skill-orbit so-ml"><span className="orbit-satellite"><BrainCircuit/><b>ML</b></span></div>
-              <div className="skill-orbit so-swe"><span className="orbit-satellite"><Code2/><b>SWE</b></span></div>
-              <div className="skill-orbit so-ai"><span className="orbit-satellite"><Cpu/><b>AI</b></span></div>
-              <div className="skill-orbit so-dsa"><span className="orbit-satellite"><Building2/><b>ERP</b></span></div>
-              <div className="skill-orbit so-hci"><span className="orbit-satellite"><MousePointer2/><b>HCI</b></span></div>
-              <div className="skill-orbit so-geo"><span className="orbit-satellite"><MapPin/><b>GEO</b></span></div>
-            </div>
-          </div>
-          <div className="orb-caption">RESEARCH × ENGINEERING × PROBLEM SOLVING</div>
-        </div>
+        <ResearchFocus />
       </section>
 
       <div className="ticker">
